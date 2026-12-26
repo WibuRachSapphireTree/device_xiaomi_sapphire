@@ -52,38 +52,51 @@ void property_override(string prop, string value)
         __system_property_add(prop.c_str(), prop.size(), value.c_str(), value.size());
 }
 
+void set_ro_build_prop(const string &prop, const string &value, bool product = true) {
+    string prop_name;
+
+    for (const auto &source : ro_props_default_source_order) {
+        if (product)
+            prop_name = "ro.product." + source + prop;
+        else
+            prop_name = "ro." + source + "build." + prop;
+
+        property_override(prop_name, value);
+    }
+}
+
 void load_redmi_sapphire() {
     property_override("bluetooth.device.default_name", "Redmi Note 13");
-    property_override("ro.product.brand", "Redmi");
-    property_override("ro.product.device", "sapphire");
-    property_override("ro.product.manufacturer", "Xiaomi");
-    property_override("ro.product.marketname", "Redmi Note 13");
-    property_override("ro.product.model", "23129RAA4G");
+    set_ro_build_prop("brand", "Redmi");
+    set_ro_build_prop("device", "sapphire");
+    set_ro_build_prop("manufacturer", "Xiaomi");
+    set_ro_build_prop("marketname", "Redmi Note 13");
+    set_ro_build_prop("model", "23129RAA4G");
     property_override("ro.product.mod_device", "sapphire_global");
-    property_override("ro.product.name", "sapphire_global");
+    set_ro_build_prop("name", "sapphire_global");
     property_override("vendor.usb.product_string", "Redmi Note 13");
 }
 
 void load_redmi_sapphiren() {
     property_override("bluetooth.device.default_name", "Redmi Note 13 NFC");
-    property_override("ro.product.brand", "Redmi");
-    property_override("ro.product.device", "sapphiren");
-    property_override("ro.product.manufacturer", "Xiaomi");
-    property_override("ro.product.marketname", "Redmi Note 13 NFC");
-    property_override("ro.product.model", "23124RA7EO");
+    set_ro_build_prop("brand", "Redmi");
+    set_ro_build_prop("device", "sapphiren");
+    set_ro_build_prop("manufacturer", "Xiaomi");
+    set_ro_build_prop("marketname", "Redmi Note 13 NFC");
+    set_ro_build_prop("model", "23124RA7EO");
     property_override("ro.product.mod_device", "sapphiren_global");
-    property_override("ro.product.name", "sapphiren_global");
+    set_ro_build_prop("name", "sapphiren_global");
     property_override("vendor.usb.product_string", "Redmi Note 13 NFC");
 }
 
 void vendor_load_properties() {
     std::string hwname = GetProperty("ro.boot.hwname", "");
     if (access("/system/bin/recovery", F_OK) != 0) {
-    if (hwname == "sapphire") {
-        load_redmi_sapphire();
-    } else if (hwname == "sapphiren") {
-        load_redmi_sapphiren();
-       }
+        if (hwname == "sapphire") {
+            load_redmi_sapphire();
+        } else if (hwname == "sapphiren") {
+            load_redmi_sapphiren();
+        }
     }
 
     // Set hardware revision
@@ -112,6 +125,14 @@ void vendor_load_properties() {
         heaptargetutilization = "0.45";
         heapminfree = "8m";
         heapmaxfree = "16m";
+    } else {
+        // from - phone-xhdpi-4096-dalvik-heap.mk
+        heapstartsize = "8m";
+        heapgrowthlimit = "192m";
+        heapsize = "512m";
+        heaptargetutilization = "0.75";
+        heapminfree = "512k";
+        heapmaxfree = "8m";
     }
 
     property_override("dalvik.vm.heapstartsize", heapstartsize);
