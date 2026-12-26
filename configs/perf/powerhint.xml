@@ -407,11 +407,11 @@
         <Config
             Id="0x00001207" Enable="true" Timeout="0" Target="bengal"
             Resources="0x40800000, 0x4CC, 0x40800100, 0x3AC, 0x40804000, 0x76C, 0x40804100, 0x6C0,
-            0X4280C000, 0x113, 0X4280C000, 0x271, 0x42814000, 0x0"/>
+            0X4280C000, 0x113, 0X42810000, 0x271, 0x42814000, 0x0"/>
         <Config
             Id="0x00001207" Enable="true" Timeout="0" Target="khaje"
             Resources="0x40800000, 0x4CC, 0x40800100, 0x3AC, 0x40804000, 0x76C, 0x40804100, 0x6C0,
-            0X4280C000, 0x113, 0X4280C000, 0x271, 0x42814000, 0x0"/>
+            0X4280C000, 0x113, 0X42810000, 0x271, 0x42814000, 0x0"/>
 
         <!-- vr mode sustained performance -->
         <!-- B CPU - Cluster min freq ~1.22 Ghz -->
