@@ -174,9 +174,6 @@ on post-fs-data
 # Create miui dualcam calibration file --qiankaifeng-20221117 end
 
 
-on early-boot
-    start vendor.sensors
-
 on boot
     write /dev/cpuset/audio-app/cpus 4-7
     chown system system /sys/class/thermal/thermal_message/boost
