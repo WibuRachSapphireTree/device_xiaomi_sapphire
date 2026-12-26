@@ -257,7 +257,6 @@ ro.frp.pst=/dev/block/bootdevice/by-name/frp
 vendor.gatekeeper.is_security_level_spu=0
 
 # Graphics
-graphics.gpu.profiler.support=true
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
 ro.opengles.version=196610
@@ -301,7 +300,7 @@ persist.vendor.radio.snapshot_timer=5
 persist.vendor.rcs.singlereg.feature=1
 
 # Sensors
-persist.vendor.sensors.debug.ssc_qmi_debug=true
+persist.vendor.sensors.debug.ssc_qmi_debug=false
 persist.vendor.sensors.enable.bypass_worker=true
 persist.vendor.sensors.enable.rt_task=false
 persist.vendor.sensors.hal_trigger_ssr=false
