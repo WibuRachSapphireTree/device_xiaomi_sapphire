@@ -472,4 +472,7 @@
 
     <!-- True if the device supports Sustained Performance Mode-->
     <bool name="config_sustainedPerformanceModeSupported">true</bool>
+
+    <!-- Disable Pocket Mode -->
+    <bool name="config_pocketModeSupported">false</bool>
 </resources>
