@@ -445,6 +445,9 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
             if (source == Source::FRAMEWORK) mSource = source;
             // GOOD may have switched the local HBM off already.
             if (!mLhbmOn) requestLocalHbmOn();
+            // If a second down arrives just as backlight comes up, ensure
+            // HAL still receives finger-down now that mLhbmWaitAtMs is cleared.
+            if (mLhbmWaitAtMs.load() == 0) mFingerDownWanted.store(true);
             return;
         }
         mFingerDown = true;
