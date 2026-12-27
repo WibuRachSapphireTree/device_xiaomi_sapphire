@@ -1,3 +1,4 @@
 
-# Read SoC ID property
+# Read SoC ID and name properties
 get_prop(hal_health_default, vendor_soc_id_prop)
+get_prop(hal_health_default, vendor_soc_name_prop)

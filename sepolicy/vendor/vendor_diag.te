@@ -7,10 +7,27 @@ init_daemon_domain(vendor_diag)
 # Fixes: avc: denied { create } for comm="diag-router" scontext=u:r:vendor_diag:s0 tcontext=u:r:vendor_diag:s0 tclass=netlink_kobject_uevent_socket
 allow vendor_diag self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
 
-# Allow diag-router to read functionfs directories (/dev/ffs-diag*) and create QRTR sockets
+# Allow diag-router to read functionfs directories (/dev/ffs-diag*) and endpoint files, and create QRTR sockets
 allow vendor_diag functionfs:dir r_dir_perms;
+allow vendor_diag functionfs:file rw_file_perms;
 allow vendor_diag self:qipcrtr_socket create_socket_perms_no_ioctl;
 
-# Allow diag-router to read hwservicemanager readiness/disabled props
+# Allow diag-router to read hwservicemanager readiness/disabled props; ignore user-build HIDL probe
 get_prop(vendor_diag, hwservicemanager_prop)
+dontaudit vendor_diag hwservicemanager:binder call;
+
+# Allow vendor daemons to connect to diag-router abstract unix stream socket
+allow {
+    hal_audio_default
+    hal_bluetooth_default
+    rild
+    vendor_cnd
+    vendor_dpmd_vndr
+    vendor_hal_imsrtp
+    vendor_ims_service
+    vendor_location_engine_service
+    vendor_netmgrd
+    vendor_qms
+    vendor_sensors_qti
+} vendor_diag:unix_stream_socket connectto;
 

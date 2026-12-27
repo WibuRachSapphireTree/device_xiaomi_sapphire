@@ -1,0 +1,2 @@
+# Allow init.audio-cpuset.rc to move audioserver into audio-app cpuset
+allow init audioserver:process setsched;
