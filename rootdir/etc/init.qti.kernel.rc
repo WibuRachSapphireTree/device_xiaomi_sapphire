@@ -57,6 +57,8 @@ on post-fs
     chmod 0660 /sys/fs/cgroup/memory/bg/tasks
 
     # update scheduler tunables
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/foreground/cpu.uclamp.sched_boost_no_override 1
     write /dev/cpuctl/top-app/cpu.uclamp.sched_boost_no_override 1
     write /dev/cpuctl/background/cpu.uclamp.colocate 0
